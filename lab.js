@@ -14,9 +14,7 @@ const parts=[
 ['Mở rộng giới thiệu ở các cuộc thi','Bạn có thể tìm thêm người thử. Đừng chỉ đếm lượt ghé gian hàng. Hãy hẹn một buổi trao đổi sau khi họ đã dùng công cụ với video của mình.','Liên hệ lại sau lần thử trên video riêng.']]}];
 const names=['Độ tin cậy của AI','Thử với người dùng','Vận hành nhóm','Tiếp cận thị trường'],colors=['#1754ff','#00a598','#7738cd','#ee7d21'];
 const initial=()=>({step:0,choices:[null,null,null,null],points:[25,25,25,25]});
-let state=initial(),key='bti-v3';
-try{let obj=JSON.parse(localStorage.getItem(key));if(obj&&obj.points?.length===4&&obj.choices?.length===4)state=obj}catch(e){}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+let state=initial();
 const total=()=>state.points.reduce((a,b)=>a+b,0);
 function note(){
 let v=state.points,min=Math.min(...v),max=Math.max(...v),hi=names.filter((n,i)=>v[i]===max).join(', '),lo=names.filter((n,i)=>v[i]===min).join(', ');
@@ -26,14 +24,14 @@ function update(){
 let stops=[],a=0;
 all('.sliders input').forEach((el,i)=>{let v=state.points[i];el.value=v;el.previousElementSibling.lastElementChild.textContent=v;stops.push(colors[i]+' '+a+'% '+(a+v)+'%');a+=v});
 $('.dial').style.background='conic-gradient('+stops.join(',')+',#e1e8f3 '+a+'% 100%)';$('.dial span').innerHTML='<b>'+ (100-a)+'</b>dự phòng';
-$('#feedback').textContent=note();$('#continue').disabled=!a;save()}
-function go(n){state.step=n;save();render();window.scrollTo({top:0,behavior:'instant'})}
+$('#feedback').textContent=note();$('#continue').disabled=!a}
+function go(n){state.step=n;render();window.scrollTo({top:0,behavior:'instant'})}
 function render(){
 let n=state.step,d=parts[n],sel=state.choices[n];$('.steps').innerHTML=parts.map((s,i)=>'<button '+(i>n&&state.choices[i-1]===null?'disabled':'')+' class="'+(i===n?'active':'')+'">'+(state.choices[i]!==null&&n!==i?'✓':pad(i+1))+' <span>'+s.title+'</span></button>').join('');
 all('.steps button').forEach((b,i)=>b.onclick=()=>go(i));
 if(n===4)return result();
 $('#stage').innerHTML='<div class="visual"><img src="media/'+d.img+'" alt=""><div><small>PHÓNG SỰ　/　'+time(d.t)+'</small><button data-film="'+d.t+'"><b class="play"></b> Xem góc nhìn thực tế</button></div></div><section class="question"><div class="kicker blue">'+pad(n+1)+' / 04　'+d.title+'</div><h3>'+d.h+'</h3><p>'+d.p+'</p>'+(n===2?allocation():d.options.map(([title],i)=>'<button class="option" aria-pressed="'+(sel===i)+'"><span>'+['A','B','C'][i]+'</span>'+title+'</button>').join(''))+'<p id="feedback" aria-live="polite">'+(n!==2&&sel!==null?d.options[sel][1]:'')+'</p><div class="row"><button id="backStep" class="link">'+(n?'← Quay lại':'← Trang chính')+'</button><button id="continue" class="btn" '+(sel===null?'disabled':'')+'>'+(n===3?'Xem tổng kết':'Tiếp tục')+' →</button></div></section>';
-all('.option').forEach((b,i)=>b.onclick=()=>{state.choices[n]=i;all('.option').forEach(a=>a.setAttribute('aria-pressed',a===b));$('#feedback').textContent=d.options[i][1];$('#continue').disabled=false;save()});
+all('.option').forEach((b,i)=>b.onclick=()=>{state.choices[n]=i;all('.option').forEach(a=>a.setAttribute('aria-pressed',a===b));$('#feedback').textContent=d.options[i][1];$('#continue').disabled=false});
 if(n===2){all('.sliders input').forEach((el,i)=>el.oninput=()=>{state.points[i]=Math.min(+el.value,100-total()+state.points[i]);if(!total())state.choices[2]=null;update()});$('#equal').onclick=()=>{state.points=[25,25,25,25];update()};update()}
 $('#continue').onclick=()=>{if(n===2)state.choices[2]=1;go(n+1)};$('#backStep').onclick=()=>n?go(n-1):location.href='index.html'}
 function result(){

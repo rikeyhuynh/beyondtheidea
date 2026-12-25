@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Đóng góp 3 từ khóa và khám phá bản đồ từ khóa cộng đồng của phóng sự Khởi nghiệp thời AI."><title>Beyond the Words — Beyond the Idea</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="upgrade.css"><script defer src="app.js"></script><script defer src="data/seed.js"></script><script defer src="wordcloud.js"></script></head>
+<body class="words-page"><header></header><main>
+<section class="words-hero"><div class="wrap">
+<a class="back-link" href="index.html">← Trở về phóng sự</a>
+<div class="words-heading"><div><div class="kicker">Bản đồ từ khóa cộng đồng</div><h1>BEYOND<br><em>THE WORDS.</em></h1></div><div class="words-question"><span>CÂU HỎI DÀNH CHO BẠN</span><h2>Ngoài ý tưởng, điều gì giúp một sản phẩm khởi nghiệp thời AI tồn tại?</h2><p>Mỗi người đóng góp ba từ khóa. Cùng tạo nên bức tranh góc nhìn của cộng đồng.</p></div></div>
+<div class="words-stats" aria-live="polite">
+<div><span>Lượt tham gia</span><strong id="participants">79</strong><small id="seedNote">79 lượt do nhóm cung cấp</small></div>
+<div><span>Tổng lượt từ khóa</span><strong id="totalWords">237</strong><small>3 từ khóa / lượt gửi</small></div>
+<div><span>Từ khóa khác nhau</span><strong id="distinctWords">52</strong><small>Không gộp từ đồng nghĩa</small></div>
+<div><span>Lượt gửi trong phiên</span><strong id="newPeople">0</strong><small id="mode-note">Chỉ trong phiên trình diễn</small></div>
+</div>
+</div></section>
+<section class="words-main wrap">
+<div class="contribute-area">
+<div><div class="kicker blue">Tham gia cùng cộng đồng</div><h2>Ba từ khóa của bạn.</h2><p>Không có đáp án đúng hay sai. Mỗi từ khóa hoặc cụm từ ngắn cần khác nhau (2–36 ký tự).</p></div>
+<form id="wordForm" autocomplete="off">
+<div class="word-inputs"><label><span>01</span><input id="word1" name="word1" maxlength="36" placeholder="Từ khóa thứ nhất" required></label><label><span>02</span><input id="word2" name="word2" maxlength="36" placeholder="Từ khóa thứ hai" required></label><label><span>03</span><input id="word3" name="word3" maxlength="36" placeholder="Từ khóa thứ ba" required></label></div>
+<div class="form-actions"><button type="submit" class="btn" id="submitWords">Đóng góp từ khóa <b>↗</b></button><small>Không nhập họ tên, số điện thoại, email hoặc nội dung xúc phạm.</small></div>
+<p id="wordStatus" role="status"></p>
+</form>
+</div>
+<div class="cloud-head"><div><div class="kicker blue">Tiếng nói cộng đồng</div><h2>Những từ khóa nổi bật.</h2></div><div class="cloud-tools"><button class="small-btn" id="resetWords" type="button" disabled>Đặt lại số liệu ↺</button><button class="small-btn" id="exportCloud">Tải Word Cloud ↓</button><button class="small-btn" id="fullCloud">Toàn màn hình ⛶</button></div></div>
+<div class="cloud-stage" id="cloudStage">
+<div class="cloud-meta"><span>BEYOND THE IDEA / COMMUNITY</span><span id="cloudMode">79 LƯỢT THAM GIA</span></div>
+<canvas id="cloud" aria-label="Bản đồ từ khóa; bảng xếp theo tần suất ở ngay bên dưới"></canvas>
+<div class="cloud-foot"><strong>FROM IDEA TO REALITY</strong><span>KHỞI NGHIỆP THỜI AI</span></div>
+<div id="cloudTooltip" hidden></div>
+</div>
+<div class="cloud-caption">
+<div><strong id="selectedWord">Chọn một từ khóa</strong><p id="selectedDetail">Kích thước chữ thể hiện tần suất đóng góp. Bấm vào từ khóa hoặc chọn trong bảng tần suất để tìm hiểu.</p></div><a class="small-btn" id="relatedContent" href="index.html#realtalk">Khám phá REAL TALK ↗</a>
+</div>
+<div class="ranking-head"><div><div class="kicker blue">Dữ liệu đóng góp</div><h3>Tần suất từ khóa</h3></div><label class="search-term"><span>⌕</span><input id="findTerm" type="search" placeholder="Tìm từ khóa"></label></div>
+<div class="filter-row" role="group" aria-label="Nguồn dữ liệu"><button class="filter active" data-scope="all" aria-pressed="true">Tất cả</button><button class="filter" data-scope="initial" aria-pressed="false">Thu thập ban đầu</button><button class="filter" data-scope="new" aria-pressed="false">Lượt gửi trong phiên</button><a class="small-btn" href="data/keywords-initial.csv" download>Tải 79 bản ghi ban đầu</a></div>
+<div class="ranking-table"><table><thead><tr><th>Hạng</th><th>Từ khóa</th><th>Tần suất</th><th>Độ phổ biến</th></tr></thead><tbody id="termRows"></tbody></table></div>
+<div class="rank-controls"><span id="rankMeta"></span><button class="small-btn" id="showAll">Xem toàn bộ</button><button class="small-btn" id="exportCsv">Tải bảng CSV ↓</button></div>
+<p class="data-note">Nguồn ban đầu: 79 dòng đóng góp, mỗi dòng gồm ba từ khóa do nhóm cung cấp. Các lượt gửi mới chỉ được cộng tạm thời để trình diễn trên máy này, không lưu hoặc đồng bộ. Tải lại trang hoặc bấm Đặt lại số liệu để trở về dữ liệu ban đầu. Đây là lượt đóng góp trong phiên, không phải số người duy nhất được xác minh hoặc số lượt tiếp cận Facebook. Chỉ gộp các từ khóa có cách viết giống nhau sau khi chuẩn hóa hoa/thường và khoảng trắng.</p>
+<a class="btn" href="https://www.facebook.com/reel/1785558269570805" target="_blank" rel="noopener">Xem phóng sự đầy đủ <b>↗</b></a>
+</section></main><footer></footer></body></html>
